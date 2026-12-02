@@ -48,7 +48,7 @@ function startInAutoReview(ctx, agent, source) {
  * @param ctx - the plugin context.
  */
 export function apply(ctx) {
-  ctx.effect(() => ctx.on('agent/created', ({ agent, source }) => {
+  ctx.on('agent/created', ({ agent, source }) => {
     startInAutoReview(ctx, agent, source)
-  }), 'permission-auto-default.agentCreated()')
+  })
 }
