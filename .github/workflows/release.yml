@@ -1,8 +1,9 @@
 # 推送 v<version> tag 时：校验版本 → 打包可安装的 bundle → 创建 GitHub Release 并附上包。
 #
 # 包由 `npm pack` 生成：npm 只收录 package.json "files" 列出的内容，产物就是
-# `dsh plugin add <tarball>` 能直接安装的 bundle，安装时不需要任何构建脚本授权
-# （对比 github: 直装要 prepare + allowBuilds）。做法参考两个 dsh 插件仓库：
+# `dsh plugin add <tarball>` 能直接安装的 bundle。本包不带任何构建脚本（没有 prepare），
+# 装 tarball 与 github: 直装都不需要构建脚本授权；发布 tarball 是为了固定版本、可核对
+# sha256。做法参考两个 dsh 插件仓库：
 # dsh-diff-viewer 的 build-release.yml（Release 资产 = npm pack 产物、固定文件名）
 # 与 dsh-plugin-session-http-log 的 ci-release.yml（npm pack + gh release create）。
 #
