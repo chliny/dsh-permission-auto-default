@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7AC2FF"/>
+      <stop offset="1" stop-color="#4A65E8"/>
+    </linearGradient>
+    <clipPath id="shieldClip">
+      <path d="M320 58L392 82V137C392 181 361 219 320 232C279 219 248 181 248 137V82L320 58Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- the new-session frame -->
+  <rect x="232" y="42" width="176" height="208" rx="18" fill="none" stroke="#4A65E8" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- the Auto review shield that now owns the session -->
+  <path d="M320 66L386 88V138C386 178 358 213 320 225C282 213 254 178 254 138V88L320 66Z" fill="url(#shield)" fill-opacity="0.85"/>
+  <path d="M292 142L312 162L350 118" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- a fresh session mark: the empty log column that has not been seeded yet -->
+  <rect x="278" y="196" width="84" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.85"/>
+  <rect x="296" y="216" width="48" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.55"/>
+
+  <!-- continued sessions are excluded -->
+  <g opacity="0.45">
+    <path d="M470 108A48 48 0 1 1 470 192" fill="none" stroke="#4A65E8" stroke-width="7" stroke-linecap="round"/>
+    <path d="M466 74L486 100L458 108" fill="none" stroke="#4A65E8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="470" y1="92" x2="470" y2="208" stroke="#4A65E8" stroke-width="7" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- delegated sessions are excluded -->
+  <g opacity="0.45">
+    <rect x="132" y="116" width="34" height="44" rx="8" fill="none" stroke="#4A65E8" stroke-width="6"/>
+    <rect x="108" y="164" width="34" height="44" rx="8" fill="none" stroke="#4A65E8" stroke-width="6"/>
+    <path d="M149 140H164V186H146" fill="none" stroke="#4A65E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+# Auto review default layer.
+#
+# Inserts one Host row that switches every genuinely new session to the Auto
+# review permission preset. It depends on @deepseek-ai/dsh-experimental-auto-review
+# being enabled, because `auto` is only selectable while that plugin is live.
+- insert:
+    - id: permission-auto-default
+      name: dsh-permission-auto-default
