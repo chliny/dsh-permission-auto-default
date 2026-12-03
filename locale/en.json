@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Auto review by default",
-    "description": "Starts every new session in the Auto review permission preset: before each tool call a model checks it against your request, allowed calls run at once, and denied calls wait for your approval. Resumed, forked and delegated sessions keep their own permissions. It changes nothing when the Auto review plugin is turned off, and it adds the extra review request per tool call that Auto review already costs.",
+    "description": "Starts every new session in the Auto review permission preset. Resumed, forked and delegated sessions keep their own permissions; nothing changes while the Auto review plugin is off.",
     "detail": "docs/DETAIL.md"
   }
 }

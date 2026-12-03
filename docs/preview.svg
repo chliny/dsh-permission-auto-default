@@ -4,9 +4,6 @@
       <stop offset="0" stop-color="#7AC2FF"/>
       <stop offset="1" stop-color="#4A65E8"/>
     </linearGradient>
-    <clipPath id="shieldClip">
-      <path d="M320 58L392 82V137C392 181 361 219 320 232C279 219 248 181 248 137V82L320 58Z"/>
-    </clipPath>
   </defs>
 
   <!-- the new-session frame -->
@@ -20,17 +17,23 @@
   <rect x="278" y="196" width="84" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.85"/>
   <rect x="296" y="216" width="48" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.55"/>
 
-  <!-- continued sessions are excluded -->
-  <g opacity="0.45">
-    <path d="M470 108A48 48 0 1 1 470 192" fill="none" stroke="#4A65E8" stroke-width="7" stroke-linecap="round"/>
-    <path d="M466 74L486 100L458 108" fill="none" stroke="#4A65E8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- resumed sessions keep their own preset -->
+  <g>
+    <rect x="65" y="75" width="118" height="150" rx="16" fill="none" stroke="#4A65E8" stroke-opacity="0.25" stroke-width="2"/>
+    <g fill="none" stroke="#4A65E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+      <path d="M97 150a27 27 0 1 0 27-27"/>
+      <path d="M131 116L124 123L131 130"/>
+    </g>
   </g>
-  <line x1="470" y1="92" x2="470" y2="208" stroke="#4A65E8" stroke-width="7" stroke-linecap="round" opacity="0.45"/>
 
-  <!-- delegated sessions are excluded -->
-  <g opacity="0.45">
-    <rect x="132" y="116" width="34" height="44" rx="8" fill="none" stroke="#4A65E8" stroke-width="6"/>
-    <rect x="108" y="164" width="34" height="44" rx="8" fill="none" stroke="#4A65E8" stroke-width="6"/>
-    <path d="M149 140H164V186H146" fill="none" stroke="#4A65E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- delegated sessions keep their own approval policy -->
+  <g>
+    <rect x="457" y="75" width="118" height="150" rx="16" fill="none" stroke="#4A65E8" stroke-opacity="0.25" stroke-width="2"/>
+    <g fill="none" stroke="#4A65E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+      <rect x="501" y="106" width="30" height="26" rx="7"/>
+      <rect x="478" y="158" width="30" height="26" rx="7"/>
+      <rect x="524" y="158" width="30" height="26" rx="7"/>
+      <path d="M516 132v14M493 146h46M493 146v12M539 146v12"/>
+    </g>
   </g>
 </svg>

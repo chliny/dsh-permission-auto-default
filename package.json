@@ -2,7 +2,7 @@
   "name": "dsh-permission-auto-default",
   "version": "1.0.0",
   "private": true,
-  "description": "Starts every genuinely new session in the Auto review permission preset instead of the composed default preset.",
+  "description": "Starts every new session in the Auto review permission preset.",
   "type": "module",
   "main": "index.js",
   "exports": {
