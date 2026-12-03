@@ -1,7 +1,6 @@
 {
   "meta": {
     "title": "Auto review by default",
-    "description": "Starts every new session in the Auto review permission preset. Resumed, forked and delegated sessions keep their own permissions; nothing changes while the Auto review plugin is off.",
-    "detail": "docs/DETAIL.md"
+    "description": "Starts every new session in the Auto review permission preset. Resumed, forked and delegated sessions keep their own permissions; nothing changes while the Auto review plugin is off."
   }
 }

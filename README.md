@@ -2,6 +2,8 @@
 
 每个**全新会话**直接以 DSH 的「自动审查」（Auto review）权限预设启动。
 
+![新会话直接进入自动审查，恢复与委派的会话不在其中](docs/preview.svg)
+
 ## 介绍
 
 启用 `@deepseek-ai/dsh-experimental-auto-review` 后，DSH 在会话里能选择`「自动审查」(auto)` 权限模型, 但无法配置为新会话的默认值.
