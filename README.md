@@ -38,9 +38,6 @@ dsh plugin --profile web add github:chliny/dsh-permission-auto-default
 
 安装后需要重启以加载新的 JavaScript 模块代次（Host 与浏览器各一份）。
 
-用本地目录（`link:`）方式安装时，pnpm 不会自动安装本包的依赖；先在仓库目录执行
-`npm install`（或 `pnpm install`），确保 `@deepseek-ai/schemastery` 能被解析。
-
 ## 限制
 
 - 自动审查本身是实验性的：每次工具调用会多一次审查模型请求，额外消耗 token，并可能误放行或
