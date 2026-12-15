@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Auto review as the permission default",
-    "description": "Adds Auto review to the Permission settings default and starts new sessions there only while it is selected. Other choices leave every session untouched; resumed, forked and delegated sessions keep their own permissions."
+    "description": "Adds Auto review as the default session permission option and starts new sessions there only while it is selected. Other choices leave every session untouched; resumed, forked and delegated sessions keep their own permissions."
   }
 }

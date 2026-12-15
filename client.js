@@ -1,6 +1,7 @@
 /**
- * Browser half: replaces the built-in General settings "Permission" row with
- * one that also offers the Auto review preset as the new-session default.
+ * Browser half: replaces the built-in General settings "Default session
+ * permission" row with one that also offers the Auto review preset as the
+ * new-session default.
  *
  * The built-in Host permission service refuses `auto` as a persisted
  * `permission.defaultPreset`, so choosing Auto here writes this bundle's own
@@ -9,9 +10,12 @@
  * the plugin is inactive unless Auto is explicitly selected.
  *
  * A same-id registration shadows the shipped row; `priority` orders it before
- * the shipped row (lower wins). The row keeps the shipped row's layout, labels
- * and risk gates, and is written with React.createElement because it ships as a
- * prebuilt browser module with no build step.
+ * the shipped row (lower wins). DSH 0.3 moved this row to its group-owned
+ * `settings.general.group.display.item` slot; the older
+ * `settings.general.item` slot stays as a fallback for DSH 0.2.x. The row keeps
+ * the shipped row's layout, labels and risk gates, and is written with
+ * React.createElement because it ships as a prebuilt browser module with no
+ * build step.
  */
 
 window.__ModuleLoader__.load({
@@ -31,10 +35,14 @@ window.__ModuleLoader__.load({
     const FULL_ACCESS_PRESET = 'danger-full-access'
     /** Client locale namespace for this row. */
     const LOCALE_NS = 'permission.auto-default'
+    /** Group-owned settings row slot used by DSH 0.3 and newer. */
+    const GROUP_ITEM_SLOT = 'settings.general.group.display.item'
+    /** Settings row slot used by DSH 0.2.x. */
+    const LEGACY_ITEM_SLOT = 'settings.general.item'
 
     /** Row copy; `zh` is the key-set source of truth and `en` mirrors it. */
     const zh = {
-      'title': '权限',
+      'title': '会话默认权限',
       'description': '选择新会话的默认权限模式',
       'loading': '加载中',
       'unavailable': '不可用',
@@ -56,7 +64,7 @@ window.__ModuleLoader__.load({
     }
 
     const en = {
-      'title': 'Permission',
+      'title': 'Default session permission',
       'description': 'Choose the default permission mode for new sessions',
       'loading': 'Loading',
       'unavailable': 'Unavailable',
@@ -571,18 +579,48 @@ window.__ModuleLoader__.load({
         )
         ctx.effect(() => () => { disposed = true }, 'permission-auto-default: dispose')
 
-        ctx.slots.inject('settings.general.item', () => ctx.slots.register({
-          name: 'settings.general.item',
-          id: 'permission',
-          order: -20,
-          priority: -1,
-          locale: LOCALE_NS,
-          inject: () => ({
-            hooks: { autoDefault: store },
-            load,
-            select,
-          }),
-        }, PermissionRow))
+        const injected = () => ({
+          hooks: { autoDefault: store },
+          load,
+          select,
+        })
+        let legacyRegistration = null
+        let groupSlotActive = false
+
+        ctx.slots.inject(GROUP_ITEM_SLOT, () => {
+          groupSlotActive = true
+          if (legacyRegistration !== null) {
+            const dispose = legacyRegistration
+            legacyRegistration = null
+            dispose()
+          }
+          return ctx.slots.register({
+            name: GROUP_ITEM_SLOT,
+            id: 'permission',
+            order: 0,
+            priority: -1,
+            locale: LOCALE_NS,
+            inject: injected,
+          }, PermissionRow)
+        })
+        ctx.slots.inject(LEGACY_ITEM_SLOT, () => {
+          // DSH 0.3 declares this legacy slot too, so register only while the
+          // group-owned slot has not appeared; the newer callback removes it.
+          if (groupSlotActive) return () => {}
+          const dispose = ctx.slots.register({
+            name: LEGACY_ITEM_SLOT,
+            id: 'permission',
+            order: -20,
+            priority: -1,
+            locale: LOCALE_NS,
+            inject: injected,
+          }, PermissionRow)
+          legacyRegistration = dispose
+          return () => {
+            if (legacyRegistration === dispose) legacyRegistration = null
+            dispose()
+          }
+        })
       },
     }
   },

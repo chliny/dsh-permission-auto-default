@@ -2,7 +2,7 @@
   "name": "dsh-permission-auto-default",
   "version": "1.2.0",
   "private": true,
-  "description": "Offers Auto review in the Permission settings default, and starts new sessions there only while it is selected.",
+  "description": "Offers Auto review as the default session permission, and starts new sessions there only while it is selected.",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -48,8 +48,8 @@
     "@deepseek-ai/schemastery": "~3.19.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh-permission-presets": ">=0.2.0-0 <0.3.0-0"
+    "@deepseek-ai/cordis": "~4.1.0 || ~4.2.0",
+    "@deepseek-ai/dsh-permission-presets": ">=0.2.0-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
