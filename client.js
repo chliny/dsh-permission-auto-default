@@ -433,6 +433,8 @@ window.__ModuleLoader__.load({
     }
 
     return {
+      // DSH 0.4 normalizes these associated service keys from `.` to `:` itself,
+      // while DSH 0.2/0.3 only provide the dotted names.
       inject: ['slots', 'locale', 'remote', 'remote.settings', 'remote.permissionPresets', 'configForms'],
       apply(ctx) {
         const describeFace = ctx.configForms.describe()

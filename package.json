@@ -45,11 +45,11 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "~3.19.0"
+    "@deepseek-ai/schemastery": "~3.21.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0 || ~4.2.0",
-    "@deepseek-ai/dsh-permission-presets": ">=0.2.0-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0"
+    "@deepseek-ai/cordis": "~4.1.0 || ~4.2.0 || ~4.3.0",
+    "@deepseek-ai/dsh-permission-presets": ">=0.2.0-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0 || >=0.4.0-0 <0.5.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
