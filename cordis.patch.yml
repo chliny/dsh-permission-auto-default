@@ -7,7 +7,9 @@
 # row so the default selector offers Auto review.
 #
 # It depends on @deepseek-ai/dsh-experimental-auto-review being enabled,
-# because `auto` is only selectable while that plugin is live.
+# because `auto` is only selectable while that plugin is live. This bundle
+# targets DSH < 0.4.1; DSH 0.4.1+ supports Auto as a native default and should
+# uninstall this bundle instead.
 - insert:
     - id: permission-auto-default
       name: dsh-permission-auto-default
