@@ -1,6 +1,6 @@
 {
   "name": "dsh-permission-auto-default",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "Offers Auto review as the default session permission, and starts new sessions there only while it is selected. DSH 0.4.1+ supports this natively; uninstall this plugin and use the built-in feature.",
   "type": "module",
